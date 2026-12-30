@@ -41,15 +41,20 @@ End-to-end design, manufacturing, and closed-loop PID control of a 2-DOF planar 
 | **Joystick** | X-axis / Y-axis | A0 / A1 |
 
 ## Kinematics
+
 **Forward Kinematics:**
+
 $$x = L_1\cos(\theta_1) + L_2\cos(\theta_1 + \theta_2)$$
+
 $$y = L_1\sin(\theta_1) + L_2\sin(\theta_1 + \theta_2)$$
 
 **Inverse Kinematics:**
-$$\cos(\theta_2) = \frac{x^2 + y^2 - L_1^2 - L_2^2}{2L_1L_2}, \quad \theta_2 = \operatorname{atan2}(\pm\sqrt{1 - \cos^2(\theta_2)}, \cos(\theta_2))$$
-$$\theta_1 = \operatorname{atan2}(y, x) - \operatorname{atan2}(L_2\sin(\theta_2), L_1 + L_2\cos(\theta_2))$$
 
-*(Note: Singularities occur at $\theta_2 = 0^\circ$ and $\theta_2 = \pm 180^\circ$.)*
+$$\cos(\theta_2) = \frac{x^2 + y^2 - L_1^2 - L_2^2}{2L_1L_2}, \quad \theta_2 = \text{atan2}\left(\pm\sqrt{1 - \cos^2(\theta_2)}, \cos(\theta_2)\right)$$
+
+$$\theta_1 = \text{atan2}(y, x) - \text{atan2}(L_2\sin(\theta_2), L_1 + L_2\cos(\theta_2))$$
+
+> Note: Singularities occur at $\theta_2 = 0^\circ$ and $\theta_2 = \pm 180^\circ$.
 
 ## PID Control Results
 Both joints were tuned independently using a joystick-driven reference tracking test in Simulink:
