@@ -2,7 +2,7 @@
 
 End-to-end design, manufacturing, and closed-loop PID control of a 2-DOF planar (R–R) robotic manipulator developed for **EMS511U – Robot Design and Mechatronics** at Queen Mary University of London.
 
-![2-DOF Robotic Arm](media/assembled_robot.jpg)
+![2-DOF Robotic Arm](media/LabRobot.png)
 
 ## Overview
 - **Kinematics:** Derived and numerically validated forward and inverse kinematics ($L_1 = 130\text{ mm}$, $L_2 = 105\text{ mm}$; reach: $25\text{–}235\text{ mm}$).
